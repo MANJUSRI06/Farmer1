@@ -1,0 +1,68 @@
+:root{
+  --agri-green:#2e7d32;
+  --agri-green-dark:#1b5e20;
+  --agri-bg:rgba(255,255,255,0.9);
+  --agri-glass:rgba(255,255,255,0.75);
+  --shadow:0 12px 35px rgba(0,0,0,.18);
+}
+
+#agri-chat{position:fixed;right:24px;bottom:24px;z-index:9999;font-family:system-ui,Segoe UI,Arial;}
+
+.agri-chat-fab{
+  width:64px;height:64px;border-radius:50%;
+  border:none;cursor:pointer;box-shadow:var(--shadow);
+  background:#fff;padding:0;display:flex;align-items:center;justify-content:center;
+  transition:transform .15s ease, box-shadow .2s ease;
+}
+.agri-chat-fab img{width:64px;height:64px;border-radius:50%;}
+.agri-chat-fab:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.22);}
+
+.agri-chat-window{
+  position:fixed;right:24px;bottom:100px;width:360px;max-height:70vh;
+  background:var(--agri-glass);backdrop-filter:blur(12px) saturate(150%);
+  -webkit-backdrop-filter:blur(12px) saturate(150%);
+  border:1px solid rgba(46,125,50,.25);border-radius:18px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.hidden{display:none;}
+
+.agri-chat-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 12px;background:linear-gradient(135deg,#e8f5e9,#ffffff);
+  border-bottom:1px solid rgba(46,125,50,.2);
+}
+.agri-chat-header .title{font-weight:700;color:var(--agri-green-dark);display:flex;align-items:center;gap:8px;}
+.agri-chat-header .dot{width:8px;height:8px;background:#4caf50;border-radius:50%;
+  box-shadow:0 0 0 0 rgba(76,175,80,.6);animation:pulse 2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,175,80,.6);}70%{box-shadow:0 0 0 10px rgba(76,175,80,0);}100%{box-shadow:0 0 0 0 rgba(76,175,80,0);}}
+.agri-chat-header .controls{display:flex;align-items:center;gap:8px;}
+#agri-lang{border:1px solid rgba(46,125,50,.3);border-radius:10px;padding:6px 8px;background:#fff;color:#1b5e20;}
+.agri-chat-close{background:transparent;border:none;font-size:22px;line-height:1;cursor:pointer;color:#1b5e20;}
+
+.agri-chat-messages{
+  padding:12px;height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(245,255,245,.85));
+}
+
+.msg{
+  max-width:85%;padding:10px 12px;border-radius:14px;line-height:1.35;
+  box-shadow:0 3px 10px rgba(0,0,0,.06);white-space:pre-wrap;
+}
+.msg.user{align-self:flex-end;background:#d2f8d2;border:1px solid #b2e5b2;}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid #e1eee1;}
+.msg.typing{opacity:.7;font-style:italic;}
+
+.agri-chat-input{
+  display:flex;gap:8px;align-items:flex-end;padding:10px;border-top:1px solid rgba(46,125,50,.15);background:var(--agri-bg);
+}
+#agri-input{
+  flex:1;resize:none;max-height:140px;border-radius:12px;border:1px solid rgba(46,125,50,.25);
+  padding:10px 12px;outline:none;background:#fff;
+}
+.send{
+  background:var(--agri-green);color:#fff;border:none;border-radius:12px;padding:10px 14px;cursor:pointer;
+}
+.send:hover{background:var(--agri-green-dark);}
+@media (max-width: 480px){
+  .agri-chat-window{width:95vw;right:2.5vw;}
+}

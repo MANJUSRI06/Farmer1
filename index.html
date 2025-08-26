@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriCare</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="chat.css">
+
+  <!-- Inline Styles (better move to style.css) -->
+  <style>
+    .welcome-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: linear-gradient(135deg, #a5d6a7, #66bb6a);
+      color: #fff;
+      padding: 30px 25px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      z-index: 9999;
+      opacity: 0;
+      animation: popupFade 1.2s forwards;
+      font-family: 'Poppins', sans-serif;
+    }
+    .welcome-popup i {
+      font-size: 30px;
+      margin-bottom: 10px;
+      color: #fff;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes popupFade {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+      60% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="logo"><i class="fa-solid fa-leaf animated-leaf"></i>AgriCare</div>
+    <ul class="nav-links">
+      <li class="active"><a href="#">Home</a></li>
+      <li><a href="#">Diagnose</a></li>
+      <li><a href="#">AgriLearn</a></li>
+      <li><a href="#">Weather</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Community</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1><span>Smart Agriculture</span><br>Made Simple</h1>
+      <p>AI-powered crop disease diagnosis, weather insights, and agricultural support for Tamil Nadu farmers.</p>
+      <div class="hero-buttons">
+        <button class="btn primary">Start Diagnosis</button>
+        <button class="btn secondary">Report Issue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cards Section -->
+  <section class="cards-section">
+    <h2>Why Use This Portal?</h2>
+    <div class="cards-container">
+
+      <div class="card">
+        <img src="img1.webp" alt="Crop Disease">
+        <h3>Quick Disease Detection</h3>
+        <p>Upload a crop photo → Instantly know the disease & cure.</p>
+        <p class="extra">AI-powered accurate detection in seconds.</p>
+      </div>
+
+      <div class="card">
+        <img src="img2.avif" alt="Fertilizer">
+        <h3>Fertilizer Recommendations</h3>
+        <p>Get the right fertilizer suggestions for better yield.</p>
+        <p class="extra">Personalized guidance for soil health.</p>
+      </div>
+
+      <div class="card">
+        <img src="img3.webp" alt="Learning">
+        <h3>Farmer Guide</h3>
+        <p>Step-by-step tutorials for new farmers.</p>
+        <p class="extra">Easy to follow crop-growing tips.</p>
+      </div>
+
+      <div class="card">
+        <img src="img4.avif" alt="Shops">
+        <h3>Nearby Shops</h3>
+        <p>Find fertilizer shops with phone & location.</p>
+        <p class="extra">Trusted vendors at your fingertips.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2>What You’ll Get Here</h2>
+
+    <div class="feature-card">
+      <img src="disease.webp" alt="Crop Diagnosis">
+      <div class="feature-text">
+        <h3>Instant Crop Disease Diagnosis</h3>
+        <p>Upload a photo of your crop and instantly detect possible diseases. Get early warnings before it spreads across the field.</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="feature-card">
+      <img src="fertilizer.avif" alt="Fertilizer Suggestion">
+      <div class="feature-text">
+        <h3>Cure Methods & Fertilizer Suggestions</h3>
+        <p>Receive AI-powered recommendations for eco-friendly, cost-effective solutions.</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="feature-card">
+      <img src="grow.avif" alt="Crop Guides">
+      <div class="feature-text">
+        <h3>Beginner-Friendly Crop Growing Guides</h3>
+        <p>Learn step-by-step methods from seed to harvest. Perfect for new farmers.</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="feature-card">
+      <img src="shop.avif" alt="Fertilizer Shops">
+      <div class="feature-text">
+        <h3>Fertilizer Shop Locator</h3>
+        <p>Easily find nearby fertilizer shops with maps and contact details.</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="feature-card">
+      <img src="mobile.jpg" alt="Mobile Friendly">
+      <div class="feature-text">
+        <h3>Mobile-Friendly & Simple Interface</h3>
+        <p>Simple navigation, works smoothly on both mobile and desktop devices.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="agri-chat">
+  <button class="agri-chat-fab" aria-label="Open AgriCare Assistant">
+    <img src="server/assets/chat-leaf1.png" alt="" />
+  </button>
+
+  <div class="agri-chat-window hidden" role="dialog" aria-label="AgriCare Assistant">
+    <div class="agri-chat-header">
+      <div class="title">
+        <span class="dot"></span>
+        AgriCare Assistant
+      </div>
+      <div class="controls">
+        <select id="agri-lang" title="Language">
+          <option value="auto">Auto</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="hi">हिंदी (Hindi)</option>
+          <option value="en">English</option>
+        </select>
+        <button class="agri-chat-close" aria-label="Close">×</button>
+      </div>
+    </div>
+
+    <div class="agri-chat-messages" id="agri-messages">
+      <div class="msg bot">
+        👋 Hi! Ask me anything about crops, diseases, fertilizer & weather.
+        I’ll reply in your selected language (or auto-detect).
+      </div>
+    </div>
+
+    <div class="agri-chat-input">
+      <textarea id="agri-input" rows="1" placeholder="Type a message… (Shift+Enter = new line)"></textarea>
+      <button id="agri-send" class="send">Send</button>
+    </div>
+  </div>
+</div>
+<script src="chat.js" defer></script>
+
+</body>
+</html>

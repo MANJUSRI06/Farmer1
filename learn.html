@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriLearn - AgriCare</title>
+  <link rel="stylesheet" href="learn.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo"><i class="fa-solid fa-leaf animated-leaf"></i>AgriCare</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#">Diagnose</a></li>
+      <li class="active"><a href="agrilearn.html">AgriLearn</a></li>
+      <li><a href="#">Weather</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Community</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="agrilearn-hero">
+    <div class="overlay">
+      <h1>🌱 AgriLearn</h1>
+      <p>Learn how to grow crops, manage fertilizers, and boost yield effectively.</p>
+    </div>
+  </section>
+
+  <!-- Cards Section -->
+  <section class="agrilearn-section">
+    <h2>Choose Your Category</h2>
+    <div class="card-grid">
+
+      <!-- Field Crops -->
+      <div class="crop-card">
+        <i class="fa-solid fa-wheat-awn"></i>
+        <h3>Field Crops</h3>
+        <div class="icons">
+          <span onclick="showDetails('Rice 🌾','Rice requires flooded fields, warm climate, and irrigation.')">🌾</span>
+          <span onclick="showDetails('Wheat 🌿','Wheat thrives in cool season with moderate irrigation.')">🌿</span>
+          <span onclick="showDetails('Corn 🌽','Corn grows in warm climates, needs spacing and sunlight.')">🌽</span>
+        </div>
+      </div>
+
+      <!-- Vegetables -->
+      <div class="crop-card">
+        <i class="fa-solid fa-carrot"></i>
+        <h3>Vegetables</h3>
+        <div class="icons">
+          <span onclick="showDetails('Tomato 🍅','Tomatoes need sunlight, regular watering, and pest control.')">🍅</span>
+          <span onclick="showDetails('Carrot 🥕','Carrots prefer sandy soil and grow in 2-3 months.')">🥕</span>
+          <span onclick="showDetails('Potato 🥔','Potatoes are grown from tubers and need fertile soil.')">🥔</span>
+        </div>
+      </div>
+
+      <!-- Tree Crops -->
+      <div class="crop-card">
+        <i class="fa-solid fa-tree"></i>
+        <h3>Tree Plants</h3>
+        <div class="icons">
+          <span onclick="showDetails('Mango 🥭','Mango thrives in tropical climate with seasonal irrigation.')">🥭</span>
+          <span onclick="showDetails('Coconut 🌴','Coconut grows in sandy soil near coastal areas.')">🌴</span>
+          <span onclick="showDetails('Banana 🍌','Bananas need humid weather and heavy irrigation.')">🍌</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal" id="cropModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="cropTitle"></h2>
+      <p id="cropDetails"></p>
+    </div>
+  </div>
+
+  <script src="learn.js"></script>
+</body>
+</html>
